@@ -76,6 +76,23 @@ public class RetryTests
     }
 
     [Fact]
+    public async Task An_exception_from_OnRetry_stops_retrying()
+    {
+        var calls = 0;
+        var options = new RetryOptions
+        {
+            TimeProvider = _clock,
+            OnRetry = _ => throw new InvalidOperationException("logger failed"),
+        };
+
+        var caught = await Should.ThrowAsync<InvalidOperationException>(
+            Retry.ExecuteAsync<int>(_ => { calls++; throw new TimeoutException(); }, options, TestToken));
+
+        caught.Message.ShouldBe("logger failed");
+        calls.ShouldBe(1);
+    }
+
+    [Fact]
     public async Task Zero_retries_runs_the_operation_once()
     {
         var calls = 0;

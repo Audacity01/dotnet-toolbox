@@ -37,7 +37,8 @@ public static class IntegerMath
     /// <param name="b">The second value; may be negative.</param>
     /// <returns>The non-negative greatest common divisor; <c>Gcd(0, 0)</c> is 0.</returns>
     /// <exception cref="OverflowException">
-    /// The result is not representable, which only happens for <c>Gcd(T.MinValue, 0)</c> and <c>Gcd(T.MinValue, T.MinValue)</c>.
+    /// The result is not representable, which only happens when it would be |<c>T.MinValue</c>|: for
+    /// <c>Gcd(T.MinValue, 0)</c>, <c>Gcd(0, T.MinValue)</c> and <c>Gcd(T.MinValue, T.MinValue)</c>.
     /// </exception>
     public static T Gcd<T>(T a, T b)
         where T : IBinaryInteger<T>

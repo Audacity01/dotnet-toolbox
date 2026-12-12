@@ -7,8 +7,9 @@ namespace DotnetToolbox.Text;
 public static class SlugExtensions
 {
     /// <summary>
-    /// Converts text to a lowercase ASCII slug: letters and digits are kept, accents are removed,
-    /// every other run of characters becomes a single hyphen, and apostrophes are dropped.
+    /// Converts text to a lowercase ASCII slug: Latin letters and digits are kept without their accents
+    /// (ß becomes ss, æ becomes ae), apostrophes are dropped, and every other run of characters, including
+    /// letters of other scripts and emoji, becomes a single hyphen.
     /// </summary>
     /// <param name="value">The text to convert.</param>
     /// <returns>The slug, for example <c>"Crème Brûlée!"</c> becomes <c>"creme-brulee"</c>; empty when nothing is left.</returns>

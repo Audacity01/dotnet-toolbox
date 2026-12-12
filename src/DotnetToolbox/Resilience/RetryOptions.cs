@@ -63,7 +63,10 @@ public sealed class RetryOptions
     /// </summary>
     public Func<Exception, bool>? ShouldRetry { get; init; }
 
-    /// <summary>Gets a callback invoked before each delay, for logging or metrics.</summary>
+    /// <summary>
+    /// Gets a callback invoked before each delay, for logging or metrics. If it throws, that exception propagates
+    /// and no further attempts are made.
+    /// </summary>
     public Action<RetryAttempt>? OnRetry { get; init; }
 
     /// <summary>Gets the clock used for delays; inject a fake one in tests. The default is <see cref="TimeProvider.System"/>.</summary>
