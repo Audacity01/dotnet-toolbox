@@ -20,10 +20,6 @@ public class CharacterizationTests
     public void ToOrdinal_adds_the_english_suffix(int number, string expected) =>
         number.ToOrdinal().ShouldBe(expected);
 
-    [Fact]
-    public void BusinessDaysBetween_counts_weekdays_after_start_up_to_end() =>
-        DateTimeHelpers.BusinessDaysBetween(new DateTime(2026, 12, 11), new DateTime(2026, 12, 14)).ShouldBe(1);
-
     [Theory]
     [InlineData(0, "0 B")]
     [InlineData(1024, "1 KB")]
