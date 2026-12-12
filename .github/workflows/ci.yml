@@ -25,6 +25,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false # nothing in CI pushes, so the token is not left in .git/config
 
       - uses: actions/setup-dotnet@v6
         with:
@@ -63,6 +65,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0 # MinVer computes the version from tags and commit height
+          persist-credentials: false
 
       - uses: actions/setup-dotnet@v6
         with:
@@ -78,7 +81,8 @@ jobs:
         run: dotnet test --no-build --configuration Release
 
       - name: Coverage summary
-        if: ${{ !cancelled() && matrix.os == 'ubuntu-latest' }}
+        # Also runs when the coverage gate failed the test step, so the summary shows what is missing.
+        if: ${{ !cancelled() && matrix.os == 'ubuntu-latest' && hashFiles('TestResults/*.cobertura*.xml') != '' }}
         run: |
           dotnet tool restore
           dotnet tool run reportgenerator -reports:"TestResults/*.cobertura*.xml" -targetdir:coverage -reporttypes:MarkdownSummaryGithub
