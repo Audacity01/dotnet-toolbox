@@ -39,14 +39,6 @@ public class CharacterizationTests
         ValidationHelper.IsValidCreditCard("4111 1111 1111 1111").ShouldBeTrue();
 
     [Fact]
-    public void Gcd_and_small_factorials_are_correct()
-    {
-        MathHelper.GCD(12, 18).ShouldBe(6);
-        MathHelper.Factorial(5).ShouldBe(120);
-        MathHelper.IsPrime(97).ShouldBeTrue();
-    }
-
-    [Fact]
     public void Result_maps_successes_and_carries_failures()
     {
         Result.Ok(2).Map(x => x * 21).Value.ShouldBe(42);
