@@ -1,3 +1,5 @@
+using System.Diagnostics.CodeAnalysis;
+
 namespace DotnetToolbox.Resilience;
 
 /// <summary>
@@ -22,6 +24,10 @@ public static class Retry
     /// When the last attempt fails, or an exception is not retryable, that exception propagates unchanged with its
     /// original stack trace: the retry decision runs in an exception filter, so the exception is never caught and rethrown.
     /// </remarks>
+    [SuppressMessage(
+        "ApiDesign",
+        "RS0026:Do not add multiple public overloads with optional parameters",
+        Justification = "The overloads differ only by delegate type (Task vs Task<T>), like Task.Run. New settings go into RetryOptions, not new parameters.")]
     public static async Task<T> ExecuteAsync<T>(
         Func<CancellationToken, Task<T>> operation,
         RetryOptions? options = null,
@@ -53,6 +59,10 @@ public static class Retry
     /// <returns>A task that completes when an attempt succeeds.</returns>
     /// <exception cref="ArgumentNullException"><paramref name="operation"/> is <see langword="null"/>.</exception>
     /// <exception cref="OperationCanceledException"><paramref name="cancellationToken"/> was cancelled.</exception>
+    [SuppressMessage(
+        "ApiDesign",
+        "RS0026:Do not add multiple public overloads with optional parameters",
+        Justification = "The overloads differ only by delegate type (Task vs Task<T>), like Task.Run. New settings go into RetryOptions, not new parameters.")]
     public static Task ExecuteAsync(
         Func<CancellationToken, Task> operation,
         RetryOptions? options = null,

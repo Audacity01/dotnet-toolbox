@@ -4,6 +4,8 @@
     <OutputType>Exe</OutputType>
     <IsPackable>false</IsPackable>
     <RootNamespace>DotnetToolbox.Tests</RootNamespace>
+    <!-- Test classes and methods are public for xUnit, not for consumers. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
     <!-- `dotnet test` collects coverage (Cobertura) into TestResults/. -->
     <TestingPlatformCommandLineArguments>$(TestingPlatformCommandLineArguments) --coverlet --coverlet-output-format cobertura</TestingPlatformCommandLineArguments>
   </PropertyGroup>

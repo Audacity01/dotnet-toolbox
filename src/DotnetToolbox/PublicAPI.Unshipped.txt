@@ -1,0 +1,88 @@
+#nullable enable
+DotnetToolbox.Formatting.FileSize
+DotnetToolbox.Formatting.FileSizeUnits
+DotnetToolbox.Formatting.FileSizeUnits.Iec = 0 -> DotnetToolbox.Formatting.FileSizeUnits
+DotnetToolbox.Formatting.FileSizeUnits.Si = 1 -> DotnetToolbox.Formatting.FileSizeUnits
+DotnetToolbox.Formatting.OrdinalExtensions
+DotnetToolbox.Json.JsonArrayMergeMode
+DotnetToolbox.Json.JsonArrayMergeMode.Concat = 1 -> DotnetToolbox.Json.JsonArrayMergeMode
+DotnetToolbox.Json.JsonArrayMergeMode.Replace = 0 -> DotnetToolbox.Json.JsonArrayMergeMode
+DotnetToolbox.Json.JsonMerge
+DotnetToolbox.Numerics.IntegerMath
+DotnetToolbox.Resilience.Retry
+DotnetToolbox.Resilience.RetryAttempt
+DotnetToolbox.Resilience.RetryAttempt.Deconstruct(out int RetryNumber, out System.Exception! Exception, out System.TimeSpan Delay) -> void
+DotnetToolbox.Resilience.RetryAttempt.Delay.get -> System.TimeSpan
+DotnetToolbox.Resilience.RetryAttempt.Delay.init -> void
+DotnetToolbox.Resilience.RetryAttempt.Equals(DotnetToolbox.Resilience.RetryAttempt other) -> bool
+DotnetToolbox.Resilience.RetryAttempt.Exception.get -> System.Exception!
+DotnetToolbox.Resilience.RetryAttempt.Exception.init -> void
+DotnetToolbox.Resilience.RetryAttempt.RetryAttempt() -> void
+DotnetToolbox.Resilience.RetryAttempt.RetryAttempt(int RetryNumber, System.Exception! Exception, System.TimeSpan Delay) -> void
+DotnetToolbox.Resilience.RetryAttempt.RetryNumber.get -> int
+DotnetToolbox.Resilience.RetryAttempt.RetryNumber.init -> void
+DotnetToolbox.Resilience.RetryOptions
+DotnetToolbox.Resilience.RetryOptions.BaseDelay.get -> System.TimeSpan
+DotnetToolbox.Resilience.RetryOptions.BaseDelay.init -> void
+DotnetToolbox.Resilience.RetryOptions.MaxDelay.get -> System.TimeSpan
+DotnetToolbox.Resilience.RetryOptions.MaxDelay.init -> void
+DotnetToolbox.Resilience.RetryOptions.MaxRetries.get -> int
+DotnetToolbox.Resilience.RetryOptions.MaxRetries.init -> void
+DotnetToolbox.Resilience.RetryOptions.OnRetry.get -> System.Action<DotnetToolbox.Resilience.RetryAttempt>?
+DotnetToolbox.Resilience.RetryOptions.OnRetry.init -> void
+DotnetToolbox.Resilience.RetryOptions.RetryOptions() -> void
+DotnetToolbox.Resilience.RetryOptions.ShouldRetry.get -> System.Func<System.Exception!, bool>?
+DotnetToolbox.Resilience.RetryOptions.ShouldRetry.init -> void
+DotnetToolbox.Resilience.RetryOptions.TimeProvider.get -> System.TimeProvider!
+DotnetToolbox.Resilience.RetryOptions.TimeProvider.init -> void
+DotnetToolbox.Resilience.RetryOptions.UseJitter.get -> bool
+DotnetToolbox.Resilience.RetryOptions.UseJitter.init -> void
+DotnetToolbox.Results.Result
+DotnetToolbox.Results.Result<T>
+DotnetToolbox.Results.Result<T>.Bind<TResult>(System.Func<T, DotnetToolbox.Results.Result<TResult>!>! binder) -> DotnetToolbox.Results.Result<TResult>!
+DotnetToolbox.Results.Result<T>.Error.get -> string?
+DotnetToolbox.Results.Result<T>.GetValueOrDefault(T defaultValue) -> T
+DotnetToolbox.Results.Result<T>.IsFailure.get -> bool
+DotnetToolbox.Results.Result<T>.IsSuccess.get -> bool
+DotnetToolbox.Results.Result<T>.Map<TResult>(System.Func<T, TResult>! mapper) -> DotnetToolbox.Results.Result<TResult>!
+DotnetToolbox.Results.Result<T>.Match<TResult>(System.Func<T, TResult>! onSuccess, System.Func<string!, TResult>! onFailure) -> TResult
+DotnetToolbox.Results.Result<T>.Switch(System.Action<T>! onSuccess, System.Action<string!>! onFailure) -> void
+DotnetToolbox.Results.Result<T>.TryGetValue(out T value) -> bool
+DotnetToolbox.Results.Result<T>.Value.get -> T
+DotnetToolbox.Text.SlugExtensions
+DotnetToolbox.Time.BusinessDays
+DotnetToolbox.Time.RelativeTimeExtensions
+DotnetToolbox.Validation.Luhn
+override DotnetToolbox.Resilience.RetryAttempt.GetHashCode() -> int
+override DotnetToolbox.Results.Result<T>.ToString() -> string!
+static DotnetToolbox.Formatting.FileSize.Format(long bytes, DotnetToolbox.Formatting.FileSizeUnits units = DotnetToolbox.Formatting.FileSizeUnits.Iec, System.IFormatProvider? provider = null) -> string!
+static DotnetToolbox.Formatting.OrdinalExtensions.ToOrdinal(this int number) -> string!
+static DotnetToolbox.Formatting.OrdinalExtensions.ToOrdinal(this long number) -> string!
+static DotnetToolbox.Json.JsonMerge.Merge(System.Text.Json.Nodes.JsonNode? baseNode, System.Text.Json.Nodes.JsonNode? overlay) -> System.Text.Json.Nodes.JsonNode?
+static DotnetToolbox.Json.JsonMerge.Merge(System.Text.Json.Nodes.JsonNode? baseNode, System.Text.Json.Nodes.JsonNode? overlay, DotnetToolbox.Json.JsonArrayMergeMode arrayMode) -> System.Text.Json.Nodes.JsonNode?
+static DotnetToolbox.Json.JsonMerge.Merge(string! baseJson, string! overlayJson) -> string!
+static DotnetToolbox.Json.JsonMerge.Merge(string! baseJson, string! overlayJson, DotnetToolbox.Json.JsonArrayMergeMode arrayMode) -> string!
+static DotnetToolbox.Numerics.IntegerMath.Factorial<T>(int n) -> T
+static DotnetToolbox.Numerics.IntegerMath.Gcd<T>(T a, T b) -> T
+static DotnetToolbox.Numerics.IntegerMath.IsPrime<T>(T n) -> bool
+static DotnetToolbox.Numerics.IntegerMath.Lcm<T>(T a, T b) -> T
+static DotnetToolbox.Resilience.Retry.ExecuteAsync(System.Func<System.Threading.CancellationToken, System.Threading.Tasks.Task!>! operation, DotnetToolbox.Resilience.RetryOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+static DotnetToolbox.Resilience.Retry.ExecuteAsync<T>(System.Func<System.Threading.CancellationToken, System.Threading.Tasks.Task<T>!>! operation, DotnetToolbox.Resilience.RetryOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<T>!
+static DotnetToolbox.Resilience.RetryAttempt.operator !=(DotnetToolbox.Resilience.RetryAttempt left, DotnetToolbox.Resilience.RetryAttempt right) -> bool
+static DotnetToolbox.Resilience.RetryAttempt.operator ==(DotnetToolbox.Resilience.RetryAttempt left, DotnetToolbox.Resilience.RetryAttempt right) -> bool
+static DotnetToolbox.Resilience.RetryOptions.Default.get -> DotnetToolbox.Resilience.RetryOptions!
+static DotnetToolbox.Results.Result.Fail<T>(string! error) -> DotnetToolbox.Results.Result<T>!
+static DotnetToolbox.Results.Result.Ok<T>(T value) -> DotnetToolbox.Results.Result<T>!
+static DotnetToolbox.Results.Result.Try<T>(System.Func<T>! operation) -> DotnetToolbox.Results.Result<T>!
+static DotnetToolbox.Text.SlugExtensions.ToSlug(this string! value) -> string!
+static DotnetToolbox.Text.SlugExtensions.ToSlug(this string! value, int maxLength) -> string!
+static DotnetToolbox.Time.BusinessDays.Between(System.DateOnly start, System.DateOnly end) -> int
+static DotnetToolbox.Time.BusinessDays.Between(System.DateOnly start, System.DateOnly end, System.Collections.Generic.IEnumerable<System.DateOnly>! holidays) -> int
+static DotnetToolbox.Time.RelativeTimeExtensions.ToRelativeTime(this System.DateTime value) -> string!
+static DotnetToolbox.Time.RelativeTimeExtensions.ToRelativeTime(this System.DateTime value, System.TimeProvider! timeProvider) -> string!
+static DotnetToolbox.Time.RelativeTimeExtensions.ToRelativeTime(this System.DateTimeOffset value) -> string!
+static DotnetToolbox.Time.RelativeTimeExtensions.ToRelativeTime(this System.DateTimeOffset value, System.TimeProvider! timeProvider) -> string!
+static DotnetToolbox.Validation.Luhn.ComputeCheckDigit(System.ReadOnlySpan<char> payload) -> int
+static DotnetToolbox.Validation.Luhn.IsValid(System.ReadOnlySpan<char> number) -> bool
+~override DotnetToolbox.Resilience.RetryAttempt.Equals(object obj) -> bool
+~override DotnetToolbox.Resilience.RetryAttempt.ToString() -> string

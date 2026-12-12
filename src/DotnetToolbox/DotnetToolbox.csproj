@@ -2,6 +2,39 @@
 
   <PropertyGroup>
     <RootNamespace>DotnetToolbox</RootNamespace>
+    <IsAotCompatible>true</IsAotCompatible>
   </PropertyGroup>
+
+  <PropertyGroup Label="Package">
+    <PackageId>Audacity01.DotnetToolbox</PackageId>
+    <Description>A small, tested set of .NET helpers the BCL does not cover: Unicode-aware slugs, relative time and business days, ordinals and file sizes, Luhn checks, JSON deep merge, Result&lt;T&gt;, overflow-safe integer math and retry with backoff.</Description>
+    <PackageTags>dotnet;csharp;slug;relative-time;business-days;luhn;json-merge;result;retry;generic-math</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/Audacity01/dotnet-toolbox</PackageProjectUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageReleaseNotes>https://github.com/Audacity01/dotnet-toolbox/blob/main/CHANGELOG.md</PackageReleaseNotes>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <EnablePackageValidation>true</EnablePackageValidation>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Versioning">
+    <!-- MinVer derives the version from the latest vX.Y.Z tag; untagged builds are 1.0.0-alpha.0.N. -->
+    <MinVerTagPrefix>v</MinVerTagPrefix>
+    <MinVerMinimumMajorMinor>1.0</MinVerMinimumMajorMinor>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="/" />
+    <AdditionalFiles Include="PublicAPI.Shipped.txt" />
+    <AdditionalFiles Include="PublicAPI.Unshipped.txt" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" PrivateAssets="all" />
+    <PackageReference Include="MinVer" PrivateAssets="all" />
+  </ItemGroup>
 
 </Project>
