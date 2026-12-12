@@ -1,0 +1,36 @@
+name: Bug report
+description: A helper returns a wrong result, throws unexpectedly or does not match its docs.
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Package version
+      description: The Audacity01.DotnetToolbox version, or the commit if you build from source.
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: runtime
+    attributes:
+      label: .NET runtime and OS
+      placeholder: .NET 10.0.1 on Ubuntu 24.04
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: The smallest code that shows the problem.
+      render: csharp
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual result
+      placeholder: |
+        Expected: "creme-brulee"
+        Actual: "crme-brle"
+    validations:
+      required: true

@@ -1,0 +1,78 @@
+name: Release
+
+# Push a vX.Y.Z tag to run CI, create a GitHub Release with the packages attached,
+# and publish to NuGet when the NUGET_API_KEY repository secret is set.
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: CI
+    uses: ./.github/workflows/ci.yml
+
+  github-release:
+    name: GitHub Release
+    needs: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # create the release and upload assets
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: nupkg
+          path: artifacts
+
+      - name: Check the package version matches the tag
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          test -f "artifacts/Audacity01.DotnetToolbox.${version}.nupkg" || {
+            echo "::error::Expected Audacity01.DotnetToolbox.${version}.nupkg; found:"
+            ls artifacts
+            exit 1
+          }
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          prerelease=()
+          if [[ "$GITHUB_REF_NAME" == *-* ]]; then prerelease=(--prerelease); fi
+          gh release create "$GITHUB_REF_NAME" artifacts/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "$GITHUB_REF_NAME" \
+            --generate-notes \
+            --verify-tag \
+            "${prerelease[@]}"
+
+  nuget:
+    name: Publish to NuGet
+    needs: github-release
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: {}
+    env:
+      NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+    steps:
+      - name: Skip when no API key is configured
+        if: env.NUGET_API_KEY == ''
+        run: echo "::notice::NUGET_API_KEY is not set, so nothing was published to NuGet."
+
+      - uses: actions/download-artifact@v8
+        if: env.NUGET_API_KEY != ''
+        with:
+          name: nupkg
+          path: artifacts
+
+      - uses: actions/setup-dotnet@v6
+        if: env.NUGET_API_KEY != ''
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Push package and symbols
+        if: env.NUGET_API_KEY != ''
+        run: dotnet nuget push "artifacts/*.nupkg" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate

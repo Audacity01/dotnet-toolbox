@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>DotnetToolbox.Tests</RootNamespace>
+    <!-- Test classes and methods are public for xUnit, not for consumers. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <!--
+      `dotnet test` collects coverage of the library (see testconfig.json) into TestResults/
+      and fails the run when line or branch coverage drops below 90%.
+    -->
+    <TestingPlatformCommandLineArguments>$(TestingPlatformCommandLineArguments) --coverlet --coverlet-threshold 90 --coverlet-threshold-type line,branch</TestingPlatformCommandLineArguments>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.MTP" />
+    <PackageReference Include="FsCheck.Xunit.v3" />
+    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
+    <PackageReference Include="Shouldly" />
+    <PackageReference Include="xunit.v3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Shouldly" />
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\DotnetToolbox\DotnetToolbox.csproj" />
+  </ItemGroup>
+
+</Project>
