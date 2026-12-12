@@ -29,19 +29,6 @@ namespace DotnetToolbox.Helpers
             return hasUpper && hasLower && hasDigit && hasSpecial;
         }
 
-        public static bool IsValidIpAddress(string ip)
-        {
-            var parts = ip.Split('.');
-            if (parts.Length != 4) return false;
-            foreach (var part in parts)
-            {
-                if (!int.TryParse(part, out int num)) return false;
-                if (num < 0 || num > 255) return false;
-                if (part.Length > 1 && part.StartsWith("0")) return false;
-            }
-            return true;
-        }
-
         public static bool IsValidCreditCard(string number)
         {
             var digits = number.Replace(" ", "").Replace("-", "");

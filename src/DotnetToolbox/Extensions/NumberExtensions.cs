@@ -14,13 +14,6 @@ namespace DotnetToolbox.Extensions
             return value >= min && value <= max;
         }
 
-        public static int Clamp(this int value, int min, int max)
-        {
-            if (value < min) return min;
-            if (value > max) return max;
-            return value;
-        }
-
         public static string ToOrdinal(this int num)
         {
             if (num <= 0) return num.ToString();

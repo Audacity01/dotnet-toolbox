@@ -8,21 +8,11 @@ namespace DotnetToolbox.Helpers
 {
     public static class EnumHelper
     {
-        public static T Parse<T>(string value) where T : struct, Enum
-        {
-            return Enum.Parse<T>(value, ignoreCase: true);
-        }
-
         public static T? TryParse<T>(string value) where T : struct, Enum
         {
             if (Enum.TryParse<T>(value, true, out var result))
                 return result;
             return null;
-        }
-
-        public static IEnumerable<T> GetAll<T>() where T : struct, Enum
-        {
-            return Enum.GetValues<T>();
         }
 
         public static string GetDescription<T>(T value) where T : struct, Enum
