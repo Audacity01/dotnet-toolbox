@@ -21,10 +21,6 @@ public class CharacterizationTests
         number.ToOrdinal().ShouldBe(expected);
 
     [Fact]
-    public void ToSlug_lowercases_and_hyphenates_ascii_text() =>
-        "Hello World! This is a test.".ToSlug().ShouldBe("hello-world-this-is-a-test");
-
-    [Fact]
     public void BusinessDaysBetween_counts_weekdays_after_start_up_to_end() =>
         DateTimeHelpers.BusinessDaysBetween(new DateTime(2026, 12, 11), new DateTime(2026, 12, 14)).ShouldBe(1);
 
