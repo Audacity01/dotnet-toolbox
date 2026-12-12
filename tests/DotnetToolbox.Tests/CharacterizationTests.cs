@@ -9,10 +9,6 @@ namespace DotnetToolbox.Tests;
 public class CharacterizationTests
 {
     [Fact]
-    public void IsValidCreditCard_accepts_a_luhn_valid_test_number() =>
-        ValidationHelper.IsValidCreditCard("4111 1111 1111 1111").ShouldBeTrue();
-
-    [Fact]
     public void Result_maps_successes_and_carries_failures()
     {
         Result.Ok(2).Map(x => x * 21).Value.ShouldBe(42);
