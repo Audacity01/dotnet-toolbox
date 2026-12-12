@@ -29,6 +29,24 @@ public class JsonMergeTests
         merged.ShouldBe("""{"ConnectionStrings":{"Db":"a","Cache":"b"}}""");
     }
 
+    [Fact]
+    public void Names_are_compared_ordinally_even_for_case_insensitive_inputs()
+    {
+        var caseInsensitive = new JsonNodeOptions { PropertyNameCaseInsensitive = true };
+
+        // Regression: a case-insensitive base made the overlay's "a" look like a duplicate of "A", so it was dropped.
+        JsonMerge.Merge(JsonNode.Parse("""{"A":1}""", caseInsensitive), JsonNode.Parse("""{"a":2}"""))!
+            .ToJsonString().ShouldBe("""{"A":1,"a":2}""");
+
+        // A case-insensitive overlay must not merge "a" into "A" and then add "a" again.
+        JsonMerge.Merge(JsonNode.Parse("""{"A":{"x":1}}"""), JsonNode.Parse("""{"a":{"y":2}}""", caseInsensitive))!
+            .ToJsonString().ShouldBe("""{"A":{"x":1},"a":{"y":2}}""");
+
+        // Exact matches still merge deeply.
+        JsonMerge.Merge(JsonNode.Parse("""{"A":{"x":1}}""", caseInsensitive), JsonNode.Parse("""{"A":{"y":2}}""", caseInsensitive))!
+            .ToJsonString().ShouldBe("""{"A":{"x":1,"y":2}}""");
+    }
+
     [Theory]
     [InlineData(JsonArrayMergeMode.Replace, """{"tags":["c"]}""")]
     [InlineData(JsonArrayMergeMode.Concat, """{"tags":["a","b","c"]}""")]

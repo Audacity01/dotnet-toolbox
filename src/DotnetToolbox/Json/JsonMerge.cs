@@ -10,7 +10,8 @@ namespace DotnetToolbox.Json;
 /// Objects are merged property by property, recursively. Any other overlay value (string, number, boolean,
 /// <c>null</c> or, by default, an array) replaces the base value. Unlike RFC 7396 (JSON Merge Patch), a
 /// <c>null</c> in the overlay sets the property to <c>null</c> instead of removing it. Property names are compared
-/// ordinally and keep their original casing. The inputs are never modified.
+/// ordinally and keep their original casing, even when an input was parsed with
+/// <see cref="JsonNodeOptions.PropertyNameCaseInsensitive"/>. The inputs are never modified.
 /// </remarks>
 public static class JsonMerge
 {
@@ -67,17 +68,25 @@ public static class JsonMerge
     {
         if (baseNode is JsonObject baseObject && overlay is JsonObject overlayObject)
         {
+            // An input parsed with PropertyNameCaseInsensitive looks names up case-insensitively, so all
+            // lookups go through an ordinal dictionary and the case-sensitive result instead of the inputs.
+            var overlayByName = new Dictionary<string, JsonNode?>(overlayObject.Count, StringComparer.Ordinal);
+            foreach (var (name, overlayValue) in overlayObject)
+            {
+                overlayByName[name] = overlayValue;
+            }
+
             var result = new JsonObject();
             foreach (var (name, baseValue) in baseObject)
             {
-                result[name] = overlayObject.TryGetPropertyValue(name, out var overlayValue)
+                result[name] = overlayByName.TryGetValue(name, out var overlayValue)
                     ? MergeNodes(baseValue, overlayValue, arrayMode)
                     : baseValue?.DeepClone();
             }
 
             foreach (var (name, overlayValue) in overlayObject)
             {
-                if (!baseObject.ContainsKey(name))
+                if (!result.ContainsKey(name))
                 {
                     result[name] = overlayValue?.DeepClone();
                 }
