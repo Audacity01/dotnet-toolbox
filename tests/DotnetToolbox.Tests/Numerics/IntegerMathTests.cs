@@ -132,10 +132,70 @@ public class IntegerMathTests
         IntegerMath.IsPrime(new BigInteger(1_000_000_007) * 3).ShouldBeFalse();
     }
 
-    [Fact]
-    public void IsPrime_matches_a_sieve_up_to_10000()
+    [Theory]
+    [InlineData(1_693UL)] // the first prime above 41², where Miller-Rabin takes over from trial division
+    [InlineData(4_294_967_291UL)] // largest prime below 2^32
+    [InlineData(2_305_843_009_213_693_951UL)] // 2^61 - 1, a Mersenne prime
+    [InlineData(9_223_372_036_854_775_783UL)] // largest prime below 2^63
+    [InlineData(18_446_744_073_709_551_557UL)] // largest prime below 2^64
+    public void IsPrime_recognises_large_64_bit_primes(ulong prime)
     {
-        const int Limit = 10_000;
+        // Regression: trial division took about 8 seconds for a prime near long.MaxValue.
+        IntegerMath.IsPrime(prime).ShouldBeTrue();
+        if (prime <= long.MaxValue)
+        {
+            IntegerMath.IsPrime((long)prime).ShouldBeTrue();
+        }
+    }
+
+    [Theory]
+    [InlineData(1_681UL)] // 41², the boundary of the trial-division shortcut
+    [InlineData(1_763UL)] // 41 × 43
+    [InlineData(1_152_271UL)] // Carmichael number 43 × 127 × 211
+    [InlineData(1_373_653UL)] // strong pseudoprime to bases 2 and 3
+    [InlineData(25_326_001UL)] // ... to bases 2, 3 and 5
+    [InlineData(3_215_031_751UL)] // ... to bases 2 to 7
+    [InlineData(2_152_302_898_747UL)] // ... to bases 2 to 11
+    [InlineData(3_474_749_660_383UL)] // ... to bases 2 to 13
+    [InlineData(341_550_071_728_321UL)] // ... to bases 2 to 17
+    [InlineData(3_825_123_056_546_413_051UL)] // ... to bases 2 to 31; only base 37 exposes it
+    [InlineData(4_294_967_297UL)] // 2^32 + 1 = 641 × 6700417
+    [InlineData(18_446_744_030_759_878_681UL)] // (2^32 - 5)², the square of a prime
+    [InlineData(ulong.MaxValue)]
+    public void IsPrime_rejects_strong_pseudoprimes_and_large_composites(ulong composite) =>
+        IntegerMath.IsPrime(composite).ShouldBeFalse();
+
+    [Fact]
+    public void IsPrime_uses_trial_division_above_ulong_MaxValue()
+    {
+        var twoTo64 = (BigInteger)ulong.MaxValue + 1;
+
+        IntegerMath.IsPrime(twoTo64).ShouldBeFalse();
+        IntegerMath.IsPrime(twoTo64 + 1).ShouldBeFalse(); // 274177 × 67280421310721
+        IntegerMath.IsPrime(BigInteger.Pow(3, 41)).ShouldBeFalse();
+        IntegerMath.IsPrime((UInt128)twoTo64 + 1).ShouldBeFalse();
+        IntegerMath.IsPrime((Int128)1_000_000_007).ShouldBeTrue();
+        IntegerMath.IsPrime(Int128.MinValue).ShouldBeFalse();
+    }
+
+    [Property]
+    public bool IsPrime_matches_trial_division_below_10_to_the_12(DoNotSize<ulong> value)
+    {
+        var n = value.Item % 1_000_000_000_000UL;
+        return IntegerMath.IsPrime(n) == IsPrimeByTrialDivision(n);
+    }
+
+    [Property]
+    public bool IsPrime_rejects_products_of_two_32_bit_numbers(DoNotSize<uint> x, DoNotSize<uint> y)
+    {
+        var (a, b) = (Math.Max(x.Item, 2UL), Math.Max(y.Item, 2UL));
+        return !IntegerMath.IsPrime(a * b);
+    }
+
+    [Fact]
+    public void IsPrime_matches_a_sieve_up_to_100000()
+    {
+        const int Limit = 100_000;
         var composite = new bool[Limit + 1];
         for (var i = 2; i * i <= Limit; i++)
         {
@@ -149,6 +209,25 @@ public class IntegerMathTests
         {
             IntegerMath.IsPrime(n).ShouldBe(n >= 2 && !composite[n], $"n = {n}");
         }
+    }
+
+    // An independent reference: plain trial division, fast enough below 10^12.
+    private static bool IsPrimeByTrialDivision(ulong n)
+    {
+        if (n < 2)
+        {
+            return false;
+        }
+
+        for (var i = 2UL; i * i <= n; i++)
+        {
+            if (n % i == 0)
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     private static bool Throws<TException>(Action action)

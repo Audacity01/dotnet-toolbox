@@ -92,6 +92,7 @@ public class ReadmeExamplesTests
         IntegerMath.Factorial<BigInteger>(25).ToString(CultureInfo.InvariantCulture).ShouldBe("15511210043330985984000000");
         Should.Throw<OverflowException>(() => IntegerMath.Factorial<long>(21));
         IntegerMath.IsPrime(int.MaxValue).ShouldBeTrue();
+        IntegerMath.IsPrime(18_446_744_073_709_551_557UL).ShouldBeTrue();
     }
 
     [Fact]

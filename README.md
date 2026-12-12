@@ -140,6 +140,7 @@ IntegerMath.Factorial<long>(20);       // 2432902008176640000
 IntegerMath.Factorial<BigInteger>(25); // 15511210043330985984000000
 IntegerMath.Factorial<long>(21);       // throws OverflowException instead of wrapping around
 IntegerMath.IsPrime(int.MaxValue);     // true
+IntegerMath.IsPrime(18_446_744_073_709_551_557UL); // true in microseconds (deterministic Miller-Rabin)
 ```
 
 ### Resilience
@@ -244,8 +245,8 @@ arguments, `RetryOptions` and `TimeProvider`.
   trusted publishing (OIDC).
 - `ToRelativeTime` and `ToOrdinal` are English only. Months count as 30 days and years as 365.
 - `ToSlug` keeps Latin letters only; other scripts are dropped rather than transliterated.
-- `IsPrime` is trial division, O(√n): instant for `int`, but about 8 seconds for a prime near `long.MaxValue`.
-  A deterministic Miller-Rabin test for 64-bit values is the next improvement.
+- `IsPrime` is a deterministic Miller-Rabin test up to `ulong.MaxValue`. Larger `Int128`, `UInt128` and
+  `BigInteger` values fall back to trial division, which is only practical when they have a small factor.
 - `JsonMerge` sets `null` where the overlay has `null`; it does not implement RFC 7396 removal.
 
 ## License and credits

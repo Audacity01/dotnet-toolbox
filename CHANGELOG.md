@@ -28,6 +28,8 @@ removed member to its replacement.
 - Targets .NET 10 (`net10.0`), is trimming- and AOT-compatible, and documents every public member.
 - `ToRelativeTime` reads the clock through `TimeProvider` and prints "5 minutes ago" / "in 2 days".
 - `BusinessDays.Between` takes `DateOnly`, runs in constant time and is negative for reversed ranges.
+- `IntegerMath.IsPrime` uses a deterministic Miller-Rabin test for every value up to `ulong.MaxValue`, so a
+  prime near `long.MaxValue` takes microseconds instead of seconds of trial division.
 - `FileSize.Format` (was `FormatFileSize`) uses IEC labels (KiB) by default and supports SI units (kB).
 - `Luhn.IsValid` (was `IsValidCreditCard`) no longer enforces card-number lengths.
 - `JsonMerge.Merge` (was `JsonHelper.Merge`) merges nested objects and never modifies its inputs.
