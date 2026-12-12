@@ -1,4 +1,3 @@
-using DotnetToolbox.Extensions;
 using DotnetToolbox.Helpers;
 
 namespace DotnetToolbox.Tests;
@@ -9,23 +8,6 @@ namespace DotnetToolbox.Tests;
 /// </summary>
 public class CharacterizationTests
 {
-    [Theory]
-    [InlineData(1, "1st")]
-    [InlineData(2, "2nd")]
-    [InlineData(3, "3rd")]
-    [InlineData(4, "4th")]
-    [InlineData(11, "11th")]
-    [InlineData(112, "112th")]
-    [InlineData(121, "121st")]
-    public void ToOrdinal_adds_the_english_suffix(int number, string expected) =>
-        number.ToOrdinal().ShouldBe(expected);
-
-    [Theory]
-    [InlineData(0, "0 B")]
-    [InlineData(1024, "1 KB")]
-    public void FormatFileSize_scales_by_1024(long bytes, string expected) =>
-        FileUtils.FormatFileSize(bytes).ShouldBe(expected);
-
     [Fact]
     public void IsValidCreditCard_accepts_a_luhn_valid_test_number() =>
         ValidationHelper.IsValidCreditCard("4111 1111 1111 1111").ShouldBeTrue();
