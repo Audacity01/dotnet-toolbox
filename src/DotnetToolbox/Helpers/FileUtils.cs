@@ -17,38 +17,5 @@ namespace DotnetToolbox.Helpers
             }
             return $"{size:0.##} {sizes[order]}";
         }
-
-        public static string ReadFileSafe(string path)
-        {
-            try
-            {
-                return File.ReadAllText(path);
-            }
-            catch (Exception)
-            {
-                return null;
-            }
-        }
-
-        public static bool WriteFileSafe(string path, string content)
-        {
-            try
-            {
-                var dir = Path.GetDirectoryName(path);
-                if (!string.IsNullOrEmpty(dir))
-                    Directory.CreateDirectory(dir);
-                File.WriteAllText(path, content);
-                return true;
-            }
-            catch
-            {
-                return false;
-            }
-        }
-
-        public static string GetTempFilePath(string extension = ".tmp")
-        {
-            return Path.Combine(Path.GetTempPath(), $"{Guid.NewGuid()}{extension}");
-        }
     }
 }

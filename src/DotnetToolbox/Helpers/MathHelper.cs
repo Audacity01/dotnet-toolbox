@@ -6,30 +6,6 @@ namespace DotnetToolbox.Helpers
 {
     public static class MathHelper
     {
-        public static double Average(params double[] values)
-        {
-            if (values.Length == 0) return 0;
-            return values.Average();
-        }
-
-        public static double Median(double[] values)
-        {
-            if (values.Length == 0) return 0;
-            var sorted = values.OrderBy(x => x).ToArray();
-            int mid = sorted.Length / 2;
-            return sorted.Length % 2 == 0
-                ? (sorted[mid - 1] + sorted[mid]) / 2.0
-                : sorted[mid];
-        }
-
-        public static double StandardDeviation(double[] values)
-        {
-            if (values.Length <= 1) return 0;
-            double avg = values.Average();
-            double sumSquares = values.Sum(v => (v - avg) * (v - avg));
-            return Math.Sqrt(sumSquares / (values.Length - 1));
-        }
-
         public static long Factorial(int n)
         {
             if (n < 0) throw new ArgumentException("n must be non-negative");
@@ -67,11 +43,6 @@ namespace DotnetToolbox.Helpers
                 if (n % i == 0 || n % (i + 2) == 0) return false;
             }
             return true;
-        }
-
-        public static double Map(double value, double fromMin, double fromMax, double toMin, double toMax)
-        {
-            return toMin + (value - fromMin) * (toMax - toMin) / (fromMax - fromMin);
         }
     }
 }

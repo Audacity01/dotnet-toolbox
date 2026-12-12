@@ -4,16 +4,6 @@ namespace DotnetToolbox.Extensions
 {
     public static class NumberExtensions
     {
-        public static bool IsBetween(this int value, int min, int max)
-        {
-            return value >= min && value <= max;
-        }
-
-        public static bool IsBetween(this double value, double min, double max)
-        {
-            return value >= min && value <= max;
-        }
-
         public static string ToOrdinal(this int num)
         {
             if (num <= 0) return num.ToString();
@@ -30,13 +20,5 @@ namespace DotnetToolbox.Extensions
                 default: return num + "th";
             }
         }
-
-        public static string ToPercentage(this double value, int decimals = 1)
-        {
-            return $"{Math.Round(value * 100, decimals)}%";
-        }
-
-        public static bool IsEven(this int value) => value % 2 == 0;
-        public static bool IsOdd(this int value) => value % 2 != 0;
     }
 }

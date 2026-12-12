@@ -6,29 +6,6 @@ namespace DotnetToolbox.Helpers
 {
     public static class ValidationHelper
     {
-        public static bool IsValidUrl(string url)
-        {
-            return Uri.TryCreate(url, UriKind.Absolute, out var result)
-                && (result.Scheme == Uri.UriSchemeHttp || result.Scheme == Uri.UriSchemeHttps);
-        }
-
-        public static bool IsValidPhoneNumber(string phone)
-        {
-            var cleaned = Regex.Replace(phone, @"[\s\-\(\)]", "");
-            return Regex.IsMatch(cleaned, @"^\+?\d{10,15}$");
-        }
-
-        public static bool IsStrongPassword(string password)
-        {
-            if (string.IsNullOrEmpty(password) || password.Length < 8)
-                return false;
-            bool hasUpper = password.Any(char.IsUpper);
-            bool hasLower = password.Any(char.IsLower);
-            bool hasDigit = password.Any(char.IsDigit);
-            bool hasSpecial = password.Any(c => !char.IsLetterOrDigit(c));
-            return hasUpper && hasLower && hasDigit && hasSpecial;
-        }
-
         public static bool IsValidCreditCard(string number)
         {
             var digits = number.Replace(" ", "").Replace("-", "");
