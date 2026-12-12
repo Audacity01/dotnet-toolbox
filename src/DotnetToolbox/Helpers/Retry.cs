@@ -1,52 +1,51 @@
-using System;
-using System.Threading;
-using System.Threading.Tasks;
+namespace DotnetToolbox.Helpers;
 
-namespace DotnetToolbox.Helpers
+public static class Retry
 {
-    public static class Retry
+    public static T Execute<T>(Func<T> action, int maxRetries = 3, int delayMs = 500)
     {
-        public static T Execute<T>(Func<T> action, int maxRetries = 3, int delayMs = 500)
+        Exception? lastException = null;
+        for (int i = 0; i <= maxRetries; i++)
         {
-            Exception lastException = null;
-            for (int i = 0; i <= maxRetries; i++)
+            try
             {
-                try
+                return action();
+            }
+            catch (Exception ex)
+            {
+                lastException = ex;
+                if (i < maxRetries)
                 {
-                    return action();
-                }
-                catch (Exception ex)
-                {
-                    lastException = ex;
-                    if (i < maxRetries)
-                        Thread.Sleep(delayMs * (i + 1));
+                    Thread.Sleep(delayMs * (i + 1));
                 }
             }
-            throw lastException;
         }
+        throw lastException!;
+    }
 
-        public static async Task<T> ExecuteAsync<T>(Func<Task<T>> action, int maxRetries = 3, int delayMs = 500)
+    public static async Task<T> ExecuteAsync<T>(Func<Task<T>> action, int maxRetries = 3, int delayMs = 500)
+    {
+        Exception? lastException = null;
+        for (int i = 0; i <= maxRetries; i++)
         {
-            Exception lastException = null;
-            for (int i = 0; i <= maxRetries; i++)
+            try
             {
-                try
+                return await action();
+            }
+            catch (Exception ex)
+            {
+                lastException = ex;
+                if (i < maxRetries)
                 {
-                    return await action();
-                }
-                catch (Exception ex)
-                {
-                    lastException = ex;
-                    if (i < maxRetries)
-                        await Task.Delay(delayMs * (i + 1));
+                    await Task.Delay(delayMs * (i + 1));
                 }
             }
-            throw lastException;
         }
+        throw lastException!;
+    }
 
-        public static void Execute(Action action, int maxRetries = 3, int delayMs = 500)
-        {
-            Execute<object>(() => { action(); return null; }, maxRetries, delayMs);
-        }
+    public static void Execute(Action action, int maxRetries = 3, int delayMs = 500)
+    {
+        Execute<object?>(() => { action(); return null; }, maxRetries, delayMs);
     }
 }
