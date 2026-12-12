@@ -1,0 +1,29 @@
+name: Feature request
+description: Suggest a helper or an improvement to an existing one.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The library only keeps helpers that the BCL does not already provide. Please check
+        "Why this exists next to the BCL" in the README first.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do, and why is the current API not enough?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed API
+      description: The signature and a usage example.
+      render: csharp
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: BCL or library alternatives considered
+      description: For example a System.* API, Humanizer or Microsoft.Extensions.Resilience.
