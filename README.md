@@ -10,9 +10,9 @@ JSON deep merge, `Result<T>`, overflow-safe integer math and a retry loop with b
 
 > **Status:** 1.0.0 is ready to publish as `Audacity01.DotnetToolbox` but is **not on NuGet yet**.
 >
-> **Provenance:** started in March 2026 as a personal grab bag of about 80 helper methods. In December 2026
-> it was cut down to the helpers that fill a real gap, and each one was rewritten with tests for the bugs
-> the old versions had. The [removed list](#what-was-removed-and-why) explains every cut.
+> **Provenance:** written in March and April 2026 as a personal grab bag of about 100 helper methods. In
+> December 2026 it was cut down to the helpers that fill a real gap, and each one was rewritten with tests for
+> the bugs the old versions had. The [removed list](#what-was-removed-and-why) explains every cut.
 
 ## What it does
 
@@ -62,8 +62,9 @@ using DotnetToolbox.Text;
 
 ```csharp
 using DotnetToolbox.Time;
+using Microsoft.Extensions.Time.Testing; // FakeTimeProvider, from the Microsoft.Extensions.TimeProvider.Testing package
 
-// Any TimeProvider works; FakeTimeProvider (Microsoft.Extensions.TimeProvider.Testing) makes it testable.
+// Any TimeProvider works; without one, the overloads use TimeProvider.System.
 var now = new DateTimeOffset(2026, 12, 12, 10, 0, 0, TimeSpan.Zero);
 var clock = new FakeTimeProvider(now);
 
@@ -156,6 +157,7 @@ var options = new RetryOptions
     OnRetry = attempt => Console.WriteLine($"retry {attempt.RetryNumber} in {attempt.Delay}: {attempt.Exception.Message}"),
 };
 
+// http is an HttpClient; url and cancellationToken come from the caller.
 var body = await Retry.ExecuteAsync(ct => http.GetStringAsync(url, ct), options, cancellationToken);
 ```
 
@@ -221,9 +223,10 @@ dotnet test --configuration Release   # unit tests + FsCheck property tests, fai
 dotnet format --verify-no-changes     # formatting and code style
 ```
 
-- 244 tests, including FsCheck property tests (for example `Gcd` against `BigInteger`, slug shape and
-  idempotence, Luhn check digits, JSON merge round-trips). Coverage in December 2026: 100% of lines and
-  about 97% of branches.
+- 267 tests, including FsCheck property tests (for example `Gcd` against `BigInteger`, `IsPrime` against trial
+  division, slug shape and idempotence, Luhn check digits, JSON merge round-trips). Coverage in December 2026:
+  99.6% of lines and 97% of branches. The one uncovered line is the trial-division answer for a prime above
+  `ulong.MaxValue`, which takes over a billion trial divisions to reach.
 - `dotnet test` fails when line or branch coverage drops below 90%. CI writes the coverage table to the job summary.
 - The build treats warnings as errors with `AnalysisLevel` `latest-recommended`, nullable reference types,
   enforced code style, required XML docs, the public API analyzers and the trimming/AOT analyzers.
