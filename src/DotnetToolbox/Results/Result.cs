@@ -35,9 +35,7 @@ public static class Result
         {
             return Ok(operation());
         }
-#pragma warning disable CA1031 // Catching every exception is the purpose of Try.
-        catch (Exception ex)
-#pragma warning restore CA1031
+        catch (Exception ex) // Catching every exception is the point of Try.
         {
             return Fail<T>(string.IsNullOrWhiteSpace(ex.Message) ? ex.GetType().Name : ex.Message);
         }
