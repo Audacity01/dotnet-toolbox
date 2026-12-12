@@ -6,8 +6,11 @@
     <RootNamespace>DotnetToolbox.Tests</RootNamespace>
     <!-- Test classes and methods are public for xUnit, not for consumers. -->
     <NoWarn>$(NoWarn);CS1591</NoWarn>
-    <!-- `dotnet test` collects coverage (Cobertura) into TestResults/. -->
-    <TestingPlatformCommandLineArguments>$(TestingPlatformCommandLineArguments) --coverlet --coverlet-output-format cobertura</TestingPlatformCommandLineArguments>
+    <!--
+      `dotnet test` collects coverage of the library (see testconfig.json) into TestResults/
+      and fails the run when line or branch coverage drops below 90%.
+    -->
+    <TestingPlatformCommandLineArguments>$(TestingPlatformCommandLineArguments) --coverlet --coverlet-threshold 90 --coverlet-threshold-type line,branch</TestingPlatformCommandLineArguments>
   </PropertyGroup>
 
   <ItemGroup>

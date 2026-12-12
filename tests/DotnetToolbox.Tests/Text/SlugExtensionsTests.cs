@@ -26,6 +26,10 @@ public partial class SlugExtensionsTests
     [InlineData("ﬁnancial", "financial")]
     [InlineData("ＡＢＣ１２３", "abc123")]
     [InlineData("naïve café", "naive-cafe")]
+    [InlineData("Œuvre", "oeuvre")]
+    [InlineData("Þór Guðrún", "thor-gudrun")]
+    [InlineData("Đorđe", "dorde")]
+    [InlineData("Diyarbakır", "diyarbakir")]
     public void ToSlug_removes_accents_instead_of_dropping_letters(string input, string expected) =>
         // Regression: the old ToSlug deleted every non-ASCII letter, so "Crème" became "crme".
         input.ToSlug().ShouldBe(expected);
